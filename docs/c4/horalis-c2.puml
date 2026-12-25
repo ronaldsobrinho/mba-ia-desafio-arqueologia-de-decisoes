@@ -1,0 +1,41 @@
+@startuml horalis-c2
+!include <C4/C4_Container>
+
+title Horalis - C2: containers
+
+Person(equipe, "Equipe da clínica", "Recepção, profissionais e administradores")
+System_Ext(appmobile, "App do paciente", "Aplicativo móvel")
+
+System_Boundary(horalis, "Horalis") {
+    Container(nginx, "Servidor web", "nginx 1.27", "Recebe as requisições e serve os arquivos estáticos")
+    Container(app, "Aplicação", "PHP-FPM 8.2, Laravel 10", "Painel em Blade e API REST /api/v1")
+    Container(scheduler, "Scheduler", "Laravel, schedule:work", "Seleciona os lembretes a cada 10 minutos")
+    Container(worker, "Worker", "Laravel, queue:work", "Consome as filas e envia os lembretes")
+    ContainerDb(postgres, "Banco de dados", "PostgreSQL 16", "Dados de todas as clínicas, separados por tenant_id")
+    ContainerQueue(redis, "Redis", "Redis 7.2", "Filas, sessões e cache")
+    ContainerDb(s3, "Armazenamento de anexos", "S3", "Exames e documentos dos agendamentos")
+}
+
+System_Ext(whatsapp, "WhatsApp Cloud API", "Canal principal dos lembretes")
+System_Ext(twilio, "Twilio", "SMS de reserva")
+System_Ext(sentry, "Sentry", "Registro de erros")
+
+Rel(equipe, nginx, "Usa o painel", "HTTP")
+Rel(appmobile, nginx, "Chama a API", "HTTP, JSON")
+Rel(equipe, s3, "Baixa anexos por URL pré-assinada", "HTTP, API S3")
+Rel(nginx, app, "Repassa as requisições PHP", "FastCGI")
+Rel(app, postgres, "Lê e grava", "SQL, TCP 5432")
+Rel(app, redis, "Guarda sessão e cache", "RESP, TCP 6379")
+Rel(app, s3, "Grava anexos", "HTTP, API S3")
+Rel(scheduler, postgres, "Busca agendamentos sem lembrete", "SQL, TCP 5432")
+Rel(scheduler, redis, "Enfileira lembretes", "RESP, TCP 6379")
+Rel(worker, redis, "Consome as filas", "RESP, TCP 6379")
+Rel(worker, postgres, "Lê o agendamento e marca o envio", "SQL, TCP 5432")
+Rel(worker, whatsapp, "Envia lembretes", "HTTPS, JSON")
+Rel(worker, twilio, "Envia lembretes", "HTTPS, formulário")
+Rel(app, sentry, "Envia erros", "HTTPS")
+Rel(worker, sentry, "Envia erros", "HTTPS")
+Rel(scheduler, sentry, "Envia erros", "HTTPS")
+
+SHOW_LEGEND()
+@enduml
