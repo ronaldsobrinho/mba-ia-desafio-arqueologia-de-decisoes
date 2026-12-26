@@ -23,7 +23,7 @@ Todas as tabelas de clínica passam a ter `tenant_id`. Uma trait nos models apli
 ### Divergência sobre o motivo
 
 - **Ata de 2022-05-20:** o motivo é o deploy. Uma instância menor do RDS é citada como efeito colateral, e "Não foi motivo da escolha".
-- **Slack, 2023-10-17:** Helena Duarte escreve que "a unificação do banco foi pra economizar no RDS". Thiago Fonseca responde que a conta caiu, sem falar do motivo.
+- **Slack, 2023-10-17:** Helena Duarte escreve que "a unificação do banco foi pra economizar no RDS". Thiago Fonseca responde "sim, a conta caiu bastante depois disso". O "sim" pode ser lido como concordância com o motivo, mas a frase só confirma a queda do custo.
 
 **Fonte adotada: a ata.** Ela foi escrita na reunião que decidiu, por quem participou, e o postmortem de abril de 2022 confirma o problema do deploy. A mensagem de Helena é de 17 meses depois, e ela não consta entre os participantes da reunião. A economia fica registrada como consequência.
 

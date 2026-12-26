@@ -23,7 +23,7 @@ Levar a produção para a AWS: "RDS, ElastiCache, aplicação e worker rodando l
 ### Positivas
 
 - Banco e Redis passaram a ser serviços gerenciados.
-- Passou a ser possível rodar uma segunda instância da aplicação atrás do balanceador (2021-08-09).
+- Em 2021-08-09, já na AWS, a aplicação ganhou uma segunda instância atrás do balanceador.
 
 ### Negativas
 

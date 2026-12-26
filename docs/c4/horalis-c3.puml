@@ -15,6 +15,7 @@ Container_Boundary(app, "Aplicação (PHP-FPM 8.2, Laravel 10)") {
     Component(eventos, "Eventos de status", "AgendamentoStatusAlterado e listeners", "Registra a mudança no log e marca a lista de espera")
     Component(models, "Models", "Eloquent, BelongsToTenant", "Dados da clínica, com CPF e notas clínicas criptografados")
     Component(cripto, "Hash de CPF", "HashCpf, HMAC-SHA256", "Permite buscar por CPF sem abrir o dado")
+    Component(relatorios, "Relatórios", "RelatorioFaltas, comando de console", "Taxa de faltas por profissional")
     Component(erros, "Tratamento de exceções", "Exceptions\\Handler, SDK do Sentry", "Reporta erros não tratados")
 }
 
@@ -58,6 +59,7 @@ Rel(job, models, "Lê o agendamento e marca o envio")
 Rel(job, canais, "Pede o envio")
 Rel(canais, whatsapp, "Envia lembretes", "HTTPS, JSON")
 Rel(canais, twilio, "Envia lembretes", "HTTPS, formulário")
+Rel(relatorios, models, "Consulta agendamentos")
 Rel(erros, sentry, "Envia erros", "HTTPS")
 
 SHOW_LEGEND()

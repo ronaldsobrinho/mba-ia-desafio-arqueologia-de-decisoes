@@ -191,12 +191,13 @@ Os dois canais de lembrete implementam a mesma interface ([ADR-005](adrs/ADR-005
 9. **Risco de lembrete repetido.** O envio acontece antes de gravar `lembrete_enviado_em`. Se o processo cair entre os dois, a nova tentativa envia de novo.
 10. **Falha de entrega não aciona o SMS.** O fallback só reage a erro na chamada HTTP. O repositório não recebe avisos de entrega da Meta nem do Twilio.
 11. **O Redis é ponto único.** Se ele cair, param juntos sessão, cache e fila.
+12. **Sem configuração, o lembrete não sai e consta como enviado.** Em `config/lembretes.php`, o driver padrão do WhatsApp e do SMS é `log`. Sem `LEMBRETES_WHATSAPP_DRIVER` e `LEMBRETES_SMS_DRIVER` no ambiente, a mensagem vai só para o log, e `lembrete_enviado_em` é gravado do mesmo jeito.
 
 ### Funcionalidades incompletas
 
-12. **A lista de espera não avisa ninguém.** Ao cancelar um agendamento, `app/Listeners/AvisarListaEspera.php` preenche `avisado_em` e grava no log, sem enviar mensagem. A tela mostra a entrada como avisada.
-13. **Cadastros sem caminho no código.** Não há rota nem comando para criar clínica, usuário, profissional, serviço, disponibilidade, bloqueio ou entrada na lista de espera. Só os seeders de desenvolvimento e os testes criam esses registros. O comando `tenants:criar` saiu em 827b1b7, e nenhuma fonte diz como isso é feito hoje.
+13. **A lista de espera não avisa ninguém.** Ao cancelar um agendamento, `app/Listeners/AvisarListaEspera.php` preenche `avisado_em` e grava no log, sem enviar mensagem. A tela mostra a entrada como avisada.
+14. **Cadastros sem caminho no código.** Não há rota nem comando para criar clínica, usuário, profissional, serviço, disponibilidade, bloqueio ou entrada na lista de espera. Só os seeders de desenvolvimento e os testes criam esses registros. O comando `tenants:criar` saiu em 827b1b7, e nenhuma fonte diz como isso é feito hoje.
 
 ### Documentação desatualizada
 
-14. **`docs/ARQUITETURA.md` descreve 2019.** Schema por clínica, e-mail síncrono, anexos em disco, VPS única, app em GraphQL e microsserviço da agenda não correspondem ao sistema de hoje.
+15. **`docs/ARQUITETURA.md` descreve 2019.** Schema por clínica, e-mail síncrono, anexos em disco, VPS única, app em GraphQL e microsserviço da agenda não correspondem ao sistema de hoje.

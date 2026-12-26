@@ -22,7 +22,7 @@ Guardar as sessões "pro Redis, que a gente já tem no ElastiCache". A mudança 
 
 ### Positivas
 
-- As duas instâncias voltaram ao balanceador em 2021-08-18 sem perda de sessão entre elas.
+- As duas instâncias voltaram ao balanceador em 2021-08-18.
 - Nenhum serviço novo foi necessário.
 
 ### Negativas
